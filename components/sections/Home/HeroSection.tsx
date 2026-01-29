@@ -5,7 +5,7 @@ export default function HeroSection() {
   return (
     <section id="hero" className="hero section">
       <div className="hero-wrapper">
-        <div className="container">
+        <div className="container mb-4">
           <div className="row align-items-center">
             <div className="col-lg-6 hero-content" data-aos="fade-right" data-aos-delay="100">
               <h1>The Operating System for African Schools</h1>
@@ -33,7 +33,7 @@ export default function HeroSection() {
             </div>
             <div className="col-lg-6 hero-media" data-aos="zoom-in" data-aos-delay="200">
               <img 
-                src="/images/dashboard-preview.png" 
+                src="/assets/img/analytics1.png" 
                 alt="SmartEduOps Dashboard" 
                 className="img-fluid main-image" 
               />
@@ -48,7 +48,7 @@ export default function HeroSection() {
         </div>
 
         {/* Feature Cards */}
-        <div className="feature-cards-wrapper" data-aos="fade-up" data-aos-delay="300">
+        <div className="feature-cards-wrapper mt-2" data-aos="fade-up" data-aos-delay="300">
           <div className="container">
             <div className="row gy-4">
               <div className="col-lg-4" data-aos="fade-up" data-aos-delay="100">

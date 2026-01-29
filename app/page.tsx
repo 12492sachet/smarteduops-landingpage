@@ -4,14 +4,14 @@
 import { useEffect } from 'react'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
-import HeroSection from '@/components/sections/HeroSection'
-import ProblemSection from '@/components/sections/ProblemSection'
-import SolutionSection from '@/components/sections/SolutionSection'
-import ModulesSection from '@/components/sections/ModulesSection'
-import TractionSection from '@/components/sections/TractionSection'
-import TeamSection from '@/components/sections/TeamSection'
-import CTASection from '@/components/sections/CTASection'
-
+import HeroSection from '@/components/sections/Home/HeroSection'
+import ProblemSection from '@/components/sections/Home/ProblemSection'
+import SolutionSection from '@/components/sections/Home/SolutionSection'
+import ModulesSection from '@/components/sections/Home/ModulesSection'
+import TractionSection from '@/components/sections/Home/TractionSection'
+import TeamSection from '@/components/sections/Home/TeamSection'
+import CTASection from '@/components/sections/Home/CTASection'
+import TestimonialsSection from '@/components/sections/Home/TestimonialsSection'
 export default function HomePage() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -33,6 +33,7 @@ export default function HomePage() {
         <TractionSection />
         <TeamSection />
         <CTASection />
+        <TestimonialsSection />
       </main>
       
       <Footer />

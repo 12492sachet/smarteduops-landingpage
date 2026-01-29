@@ -70,13 +70,13 @@ body {
 
 a {
   color: var(--accent-color);
-  text-decoration: none;
+  text-decoration: none !important;
   transition: 0.3s;
 }
 
 a:hover {
   color: color-mix(in srgb, var(--accent-color), transparent 25%);
-  text-decoration: none;
+  text-decoration: none !important;
 }
 
 h1,
@@ -8376,4 +8376,123 @@ section,
 --------------------------------------------------------------*/
 .starter-section {
   /* Add your styles here */
+}
+
+/*--------------------------------------------------------------
+# Admin Dashboard Styles
+--------------------------------------------------------------*/
+.admin-layout {
+  background-color: var(--background-color);
+}
+
+.admin-sidebar {
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+}
+
+.admin-nav-item {
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.admin-nav-item:hover {
+  background-color: rgba(4, 65, 95, 0.1) !important;
+}
+
+.admin-nav-item.active {
+  background-color: var(--accent-color) !important;
+  color: var(--contrast-color) !important;
+}
+
+.admin-topbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.data-table-wrapper .table {
+  color: var(--default-color);
+}
+
+.data-table-wrapper .table thead th {
+  border-bottom: 2px solid var(--background-color);
+}
+
+.data-table-wrapper .table tbody tr {
+  border-bottom: 1px solid var(--background-color);
+}
+
+.modal.show {
+  display: block;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--background-color);
+}
+
+.modal-footer {
+  border-top: 1px solid var(--background-color);
+}
+
+.card {
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn {
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.btn-primary:hover {
+  background-color: color-mix(in srgb, var(--accent-color), black 10%);
+  border-color: color-mix(in srgb, var(--accent-color), black 10%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(4, 65, 95, 0.2);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 0.2rem rgba(4, 65, 95, 0.25);
+}
+
+.badge {
+  font-weight: 500;
+  padding: 0.35em 0.65em;
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1050;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .admin-main-content {
+    margin-left: 0 !important;
+  }
 }

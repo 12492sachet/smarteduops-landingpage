@@ -15,7 +15,7 @@ export default function Header() {
   }, [])
 
   return (
-    <header className={`header d-flex align-items-center sticky-top ${scrolled ? 'bg-white shadow-sm' : 'bg-transparent'}`}>
+    <header className={`header d-flex align-items-center sticky-top`}>
       <div className="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-end">
         <Link href="/" className="logo d-flex align-items-center me-auto">
           <h1 className="sitename">SmartEduOps</h1>
@@ -28,17 +28,10 @@ export default function Header() {
               <a href="#"><span>About</span> <i className="bi bi-chevron-down toggle-dropdown"></i></a>
               <ul>
                 <li><Link href="/about">About Us</Link></li>
-                <li><Link href="/admissions">Admissions</Link></li>
-                <li><Link href="/academics">Academics</Link></li>
-                <li><Link href="/faculty-staff">Faculty & Staff</Link></li>
-                <li><Link href="/campus-facilities">Campus & Facilities</Link></li>
               </ul>
             </li>
-            <li><Link href="/students-life">Students Life</Link></li>
-            <li><Link href="/news">News</Link></li>
-            <li><Link href="/events">Events</Link></li>
-            <li><Link href="/alumni">Alumni</Link></li>
-            <li><Link href="/contact">Contact</Link></li>
+            <li><Link href="/contact">Contact Us</Link></li>
+            <li><Link href="/onboard">Get Started</Link></li>
           </ul>
           <i 
             className="mobile-nav-toggle d-xl-none bi bi-list"
@@ -51,10 +44,9 @@ export default function Header() {
           <div className="mobile-menu mt-3">
             <ul className="d-flex flex-column">
               <li><Link href="/">Home</Link></li>
-              <li><Link href="/about">About</Link></li>
-              <li><Link href="/admissions">Admissions</Link></li>
-              <li><Link href="/academics">Academics</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
+              <li><Link href="/about">About Us</Link></li>
+              <li><Link href="/contact">Contact Us</Link></li>
+              <li><Link href="/onboard">Get Started</Link></li>
             </ul>
           </div>
         )}
