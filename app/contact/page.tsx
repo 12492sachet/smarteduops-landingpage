@@ -2,10 +2,22 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
+import { contactApi } from '@/lib/api'
+
 export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    inquiryType: '',
+    message: ''
+  })
+  const [loading, setLoading] = useState(false)
+  const [successMessage, setSuccessMessage] = useState('')
+  const [errorMessage, setErrorMessage] = useState('')
+
   useEffect(() => {
     if (typeof window !== 'undefined') {
       // Initialize AOS animations
@@ -13,6 +25,37 @@ export default function ContactPage() {
       AOS.init({ duration: 800, once: true })
     }
   }, [])
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }))
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    setErrorMessage('')
+    setSuccessMessage('')
+
+    const response = await contactApi.sendMessage(formData)
+    if (response.success) {
+      setSuccessMessage('Your message has been sent. Thank you!')
+      setFormData({
+        name: '',
+        email: '',
+        inquiryType: '',
+        message: ''
+      })
+      // Clear success message after 5 seconds
+      setTimeout(() => setSuccessMessage(''), 5000)
+    } else {
+      setErrorMessage(response.message || 'Failed to send message')
+    }
+    setLoading(false)
+  }
 
   return (
     <div className="contact-page">
@@ -98,14 +141,16 @@ export default function ContactPage() {
                   <h3>Get in Touch</h3>
                   <p>Whether you're a school looking to modernize operations or an investor interested in transforming African education — we'd love to hear from you.</p>
 
-                  <form action="https://formspree.io/f/your-form-id" method="POST" className="php-email-form">
+                  <form onSubmit={handleSubmit} className="php-email-form">
                     <div className="row">
                       <div className="col-md-6 form-group">
                         <input 
                           type="text" 
                           name="name" 
                           className="form-control" 
-                          placeholder="Your Name" 
+                          placeholder="Your Name"
+                          value={formData.name}
+                          onChange={handleInputChange}
                           required 
                         />
                       </div>
@@ -113,15 +158,23 @@ export default function ContactPage() {
                         <input 
                           type="email" 
                           className="form-control" 
-                          name="email" 
-                          placeholder="Your Email" 
+                          name="email"
+                          placeholder="Your Email"
+                          value={formData.email}
+                          onChange={handleInputChange}
                           required 
                         />
                       </div>
                     </div>
                     
                     <div className="form-group mt-3">
-                      <select name="inquiry_type" className="form-control" required>
+                      <select 
+                        name="inquiryType" 
+                        className="form-control"
+                        value={formData.inquiryType}
+                        onChange={handleInputChange}
+                        required
+                      >
                         <option value="">Select Inquiry Type</option>
                         <option value="school_demo">Request School Demo</option>
                         <option value="investor_deck">Investor Pitch Deck</option>
@@ -136,19 +189,23 @@ export default function ContactPage() {
                         className="form-control" 
                         name="message" 
                         rows={5} 
-                        placeholder="Tell us about your school, investment interest, or partnership idea..." 
+                        placeholder="Tell us about your school, investment interest, or partnership idea..."
+                        value={formData.message}
+                        onChange={handleInputChange}
                         required
                       ></textarea>
                     </div>
 
                     <div className="my-3">
-                      <div className="loading">Loading</div>
-                      <div className="error-message"></div>
-                      <div className="sent-message">Your message has been sent. Thank you!</div>
+                      {loading && <div className="alert alert-info">Sending message...</div>}
+                      {errorMessage && <div className="alert alert-danger">{errorMessage}</div>}
+                      {successMessage && <div className="alert alert-success">{successMessage}</div>}
                     </div>
 
                     <div className="form-submit">
-                      <button type="submit" className="btn btn-primary">Send Message</button>
+                      <button type="submit" className="btn btn-primary" disabled={loading}>
+                        {loading ? 'Sending...' : 'Send Message'}
+                      </button>
                       <div className="social-links ms-3">
                         <a href="https://twitter.com/jalsoft" target="_blank" rel="noopener noreferrer">
                           <i className="bi bi-twitter-x"></i>

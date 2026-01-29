@@ -4,9 +4,13 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
+import { publicOnboardingApi } from '@/lib/api'
 
 export default function SchoolSetupPage() {
   const [currentStep, setCurrentStep] = useState(0)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
   
   // Initialize state with your exact structure
   const [formData, setFormData] = useState({
@@ -158,22 +162,19 @@ export default function SchoolSetupPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Submitting:', JSON.stringify(formData, null, 2))
+    setLoading(true)
+    setError('')
+    setSuccess('')
     
-    try {
-      const response = await fetch('/api/school-onboard', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      })
-      
-      if (response.ok) {
-        alert('School setup completed successfully!')
+        const response = await publicOnboardingApi.schoolOnboard(formData)
+      if (response.success) {
+        setSuccess('School setup completed successfully! Redirecting to login...')
+        setTimeout(() => {
+          window.location.href = '/admin/login'
+        }, 2000)
+      } else {
+        setError(response.message || 'Failed to submit form. Please try again.')
       }
-    } catch (error) {
-      console.error('Error:', error)
-      alert('Failed to submit form')
-    }
   }
 
   // Render current step content
@@ -583,6 +584,19 @@ export default function SchoolSetupPage() {
         {/* Form Content */}
         <section className="section">
           <div className="container">
+            {error && (
+              <div className="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                <strong>Error:</strong> {error}
+                <button type="button" className="btn-close" onClick={() => setError('')}></button>
+              </div>
+            )}
+
+            {success && (
+              <div className="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <strong>Success:</strong> {success}
+              </div>
+            )}
+
             <form onSubmit={handleSubmit}>
               {/* Current Step Content */}
               {renderStepContent()}
@@ -593,7 +607,7 @@ export default function SchoolSetupPage() {
                   type="button"
                   className="btn btn-secondary"
                   onClick={prevStep}
-                  disabled={currentStep === 0}
+                  disabled={currentStep === 0 || loading}
                 >
                   Previous
                 </button>
@@ -603,6 +617,7 @@ export default function SchoolSetupPage() {
                     type="button"
                     className="btn btn-primary"
                     onClick={nextStep}
+                    disabled={loading}
                   >
                     Next
                   </button>
@@ -610,8 +625,16 @@ export default function SchoolSetupPage() {
                   <button
                     type="submit"
                     className="btn btn-success"
+                    disabled={loading}
                   >
-                    Complete Setup
+                    {loading ? (
+                      <>
+                        <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                        Setting up...
+                      </>
+                    ) : (
+                      'Complete Setup'
+                    )}
                   </button>
                 )}
               </div>

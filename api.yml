@@ -1,0 +1,1123 @@
+# API specification inferred from project files
+# Base URL
+baseUrl: "http://jalsoft.jalikoa.com/delightapi/"
+
+# Common response envelope
+# All endpoints return an APIResponse object:
+# {
+#   success: boolean,
+#   message: string,
+#   code?: number,
+#   data?: any,
+#   user?: any
+# }
+
+endpoints:
+  # AUTH (no prefix)
+  - path: /auth/login
+    method: POST
+    auth: false
+    body:
+      email: string
+      password: string
+    response:
+      success: boolean
+      message: string
+      data:
+        token?: string
+        refreshToken?: string
+        user?:
+          id: number
+          name: string
+          email: string
+          role: string
+
+  - path: /auth/forgot-password
+    method: POST
+    auth: false
+    body:
+      email: string
+    response:
+      success: boolean
+      message: string
+      data: null
+
+  - path: /auth/otp
+    method: POST
+    auth: false
+    body:
+      email: string
+      otp: string
+    response:
+      success: boolean
+      message: string
+      data: null
+
+  - path: /auth/recover-password
+    method: POST
+    auth: false
+    body:
+      email: string
+      otp: string
+      newPassword: string
+    response:
+      success: boolean
+      message: string
+      data: null
+
+  - path: /auth/refresh
+    method: POST
+    auth: false
+    body:
+      refreshToken: string
+    response:
+      success: boolean
+      message: string
+      data:
+        token?: string
+        refreshToken?: string
+        user?:
+          id: number
+          name: string
+          email: string
+          role: string
+
+  # ONBOARDING (authenticated admin)
+  - path: /eduadmin/onboarding/school-onboard
+    method: POST
+    auth: true
+    body: # form structure used by the onboard page
+      organization:
+        name: string
+        subdomain: string
+        contactEmail: string
+        contactPhone: string
+        country: string
+        timezone: string
+        currency: string
+      admin_user:
+        email: string
+        password: string
+        firstName: string
+        lastName: string
+        phone: string
+        address: string
+        avatarUrl?: string|null
+        role?: string
+      settings:
+        schoolName: string
+        schoolMotto?: string
+        schoolDescription?: string
+        schoolLogoUrl?: string
+        schoolFaviconUrl?: string
+        contactEmail?: string
+        contactPhone?: string
+        contactAddress?: string
+        defaultLanguage?: string
+        theme?: string
+        primaryColor?: string
+        secondaryColor?: string
+        bannerEnabled?: boolean
+        bannerText?: string
+        bannerColor?: string
+        enable2FA?: boolean
+        passwordMinLength?: number
+        passwordRequireSpecial?: boolean
+        smtpHost?: string
+        smtpUsername?: string
+        smtpPassword?: string
+        emailSenderName?: string
+        backupEnabled?: boolean
+        fileUploadLimitMb?: number
+      branches:
+        - name: string
+          code: string
+          is_default: boolean
+      subscription:
+        plan_id: number
+        billing_cycle: string
+        trial_days?: number
+        auto_renew?: boolean
+        payment_method?: string
+        payment_reference?: string|null
+      metadata:
+        source?: string
+        sales_agent?: string
+        notes?: string
+    response:
+      success: boolean
+      message: string
+      data:
+        tenant?:
+          id?: number
+          name: string
+          subdomain: string
+          email: string
+          phone?: string
+          status: string
+          dbHost?: string
+          dbPort?: number
+          dbName?: string
+          dbUser?: string
+          planId?: number
+          subscriptionId?: number
+          trialEndsAt?: string
+
+  # PUBLIC ONBOARDING (unauthenticated)
+  - path: /onboarding/school-onboard
+    method: POST
+    auth: false
+    body: # same shape as admin onboarding
+      <<: *eduadmin_onboard_body
+    response:
+      success: boolean
+      message: string
+      data:
+        tenant?:
+          id?: number
+          name: string
+          subdomain: string
+          email: string
+          phone?: string
+          status: string
+          dbHost?: string
+          dbPort?: number
+          dbName?: string
+          dbUser?: string
+          planId?: number
+          subscriptionId?: number
+          trialEndsAt?: string
+
+  # DASHBOARD (admin)
+  - path: /eduadmin/dashboard/stats
+    method: GET
+    auth: true
+    queryParams: {} # accepts filter params (startDate, endDate, tenantId, etc.)
+    response:
+      success: boolean
+      message: string
+      data:
+        totalTenants: number
+        activeTenants: number
+        totalUsers: number
+        totalSubscriptions: number
+        activeSubscriptions: number
+        totalRevenue: number
+        pendingInvoices: number
+        emailLogsToday: number
+        smsLogsToday: number
+        recentActivity:
+          - id?: number
+            message: string
+            createdAt: string
+
+  - path: /eduadmin/dashboard/activity
+    method: GET
+    auth: true
+    queryParams: {} # accepts pagination / filter params
+    response:
+      success: boolean
+      message: string
+      data:
+        - id?: number
+          message: string
+          createdAt: string
+          user?:
+            id?: number
+            name?: string
+
+  # TENANTS (eduadmin)
+  - path: /eduadmin/tenants
+    method: GET
+    auth: true
+    queryParams: {} # filters, page, per_page, search
+    response:
+      success: boolean
+      message: string
+      data:
+        - id?: number
+          name: string
+          subdomain: string
+          email: string
+          phone?: string
+          status: string
+          dbHost?: string
+          dbPort?: number
+          dbName?: string
+          dbUser?: string
+          planId?: number
+          subscriptionId?: number
+          trialEndsAt?: string
+
+  - path: /eduadmin/tenants
+    method: POST
+    auth: true
+    body:
+      name: string
+      subdomain: string
+      email: string
+      phone?: string
+      status: string # 'active' | 'suspended' | 'trial' | 'cancelled'
+      dbHost: string
+      dbPort: number
+      dbName: string
+      dbUser: string
+      dbPassEncrypted: string
+      planId?: number
+      subscriptionId?: number
+      trialEndsAt?: string
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        name: string
+        subdomain: string
+        email: string
+        phone?: string
+        status: string
+        dbHost?: string
+        dbPort?: number
+        dbName?: string
+        dbUser?: string
+        planId?: number
+        subscriptionId?: number
+        trialEndsAt?: string
+
+  - path: /eduadmin/tenants/{id}
+    method: GET
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        name: string
+        subdomain: string
+        email: string
+        phone?: string
+        status: string
+        dbHost?: string
+        dbPort?: number
+        dbName?: string
+        dbUser?: string
+        dbPassEncrypted?: string
+        planId?: number
+        subscriptionId?: number
+        trialEndsAt?: string
+
+  - path: /eduadmin/tenants/{id}
+    method: PUT
+    auth: true
+    pathParams:
+      id: number
+    body:
+      name?: string
+      subdomain?: string
+      email?: string
+      phone?: string
+      status?: string
+      dbHost?: string
+      dbPort?: number
+      dbName?: string
+      dbUser?: string
+      dbPassEncrypted?: string
+      planId?: number
+      subscriptionId?: number
+      trialEndsAt?: string
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        name?: string
+        subdomain?: string
+        email?: string
+        phone?: string
+        status?: string
+        dbHost?: string
+        dbPort?: number
+        dbName?: string
+        dbUser?: string
+        dbPassEncrypted?: string
+        planId?: number
+        subscriptionId?: number
+        trialEndsAt?: string
+
+  - path: /eduadmin/tenants/{id}
+    method: DELETE
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data: null
+
+  # GLOBAL USERS (eduadmin)
+  - path: /eduadmin/users
+    method: GET
+    auth: true
+    queryParams: {}
+    response:
+      success: boolean
+      message: string
+      data:
+        - id?: number
+          email: string
+          fullName: string
+          role: string
+          isActive: boolean
+          requires2fa: boolean
+          lastLoginAt?: string
+
+  - path: /eduadmin/users
+    method: POST
+    auth: true
+    body:
+      email: string
+      passwordHash: string # password provided from UI; backend may hash
+      fullName: string
+      role: string # 'super_admin' | 'support' | 'sales' | 'billing'
+      isActive?: boolean
+      requires2fa?: boolean
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        email: string
+        fullName: string
+        role: string
+        isActive: boolean
+        requires2fa: boolean
+        lastLoginAt?: string
+
+  - path: /eduadmin/users/{id}
+    method: GET
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        email: string
+        fullName: string
+        role: string
+        isActive: boolean
+        requires2fa: boolean
+        lastLoginAt?: string
+
+  - path: /eduadmin/users/{id}
+    method: PUT
+    auth: true
+    pathParams:
+      id: number
+    body:
+      email?: string
+      passwordHash?: string
+      fullName?: string
+      role?: string
+      isActive?: boolean
+      requires2fa?: boolean
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        email?: string
+        fullName?: string
+        role?: string
+        isActive?: boolean
+        requires2fa?: boolean
+
+  - path: /eduadmin/users/{id}
+    method: DELETE
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data: null
+
+  # PLANS (eduadmin)
+  - path: /eduadmin/plans
+    method: GET
+    auth: true
+    queryParams: {}
+    response:
+      success: boolean
+      message: string
+      data:
+        - id?: number
+          name: string
+          slug: string
+          description?: string
+          priceMonthly: number
+          priceYearly: number
+          billingCycle: string
+          maxStudents?: number
+          maxStaff?: number
+          maxStorageMb?: number
+          maxApiCallsPerDay?: number
+          isActive: boolean
+          isFeatured: boolean
+
+  - path: /eduadmin/plans
+    method: POST
+    auth: true
+    body:
+      name: string
+      slug: string
+      description?: string
+      priceMonthly: number
+      priceYearly: number
+      billingCycle: string # 'monthly' | 'yearly' | 'lifetime'
+      maxStudents?: number
+      maxStaff?: number
+      maxStorageMb?: number
+      maxApiCallsPerDay?: number
+      isActive?: boolean
+      isFeatured?: boolean
+      sortOrder?: number
+      version?: number
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        name: string
+        slug: string
+        description?: string
+        priceMonthly: number
+        priceYearly: number
+        billingCycle: string
+        maxStudents?: number
+        maxStaff?: number
+        maxStorageMb?: number
+        maxApiCallsPerDay?: number
+        isActive: boolean
+        isFeatured: boolean
+        sortOrder?: number
+        version?: number
+
+  - path: /eduadmin/plans/{id}
+    method: GET
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        name: string
+        slug: string
+        description?: string
+        priceMonthly: number
+        priceYearly: number
+        billingCycle: string
+        maxStudents?: number
+        maxStaff?: number
+        maxStorageMb?: number
+        maxApiCallsPerDay?: number
+        isActive: boolean
+        isFeatured: boolean
+        sortOrder?: number
+        version?: number
+
+  - path: /eduadmin/plans/{id}
+    method: PUT
+    auth: true
+    pathParams:
+      id: number
+    body:
+      name?: string
+      slug?: string
+      description?: string
+      priceMonthly?: number
+      priceYearly?: number
+      billingCycle?: string
+      maxStudents?: number
+      maxStaff?: number
+      maxStorageMb?: number
+      maxApiCallsPerDay?: number
+      isActive?: boolean
+      isFeatured?: boolean
+      sortOrder?: number
+      version?: number
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        name?: string
+        slug?: string
+        description?: string
+        priceMonthly?: number
+        priceYearly?: number
+        billingCycle?: string
+        maxStudents?: number
+        maxStaff?: number
+        maxStorageMb?: number
+        maxApiCallsPerDay?: number
+        isActive?: boolean
+        isFeatured?: boolean
+        sortOrder?: number
+        version?: number
+
+  - path: /eduadmin/plans/{id}
+    method: DELETE
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data: null
+
+  # SUBSCRIPTIONS (eduadmin)
+  - path: /eduadmin/subscriptions
+    method: GET
+    auth: true
+    queryParams: {}
+    response:
+      success: boolean
+      message: string
+      data:
+        - id?: number
+          tenantId: number
+          planId: number
+          status: string
+          startsAt: string
+          endsAt: string
+          autoRenew: boolean
+          paymentMethod?: string
+          paymentId?: string
+
+  - path: /eduadmin/subscriptions
+    method: POST
+    auth: true
+    body:
+      tenantId: number
+      planId: number
+      status: string # 'active' | 'cancelled' | 'expired' | 'past_due' | 'trial'
+      startsAt: string
+      endsAt: string
+      autoRenew?: boolean
+      paymentMethod?: string
+      paymentId?: string
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        tenantId: number
+        planId: number
+        status: string
+        startsAt: string
+        endsAt: string
+        autoRenew: boolean
+        paymentMethod?: string
+        paymentId?: string
+
+  - path: /eduadmin/subscriptions/{id}
+    method: GET
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        tenantId: number
+        planId: number
+        status: string
+        startsAt: string
+        endsAt: string
+        autoRenew: boolean
+        paymentMethod?: string
+        paymentId?: string
+
+  - path: /eduadmin/subscriptions/{id}
+    method: PUT
+    auth: true
+    pathParams:
+      id: number
+    body:
+      tenantId?: number
+      planId?: number
+      status?: string
+      startsAt?: string
+      endsAt?: string
+      autoRenew?: boolean
+      paymentMethod?: string
+      paymentId?: string
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        tenantId?: number
+        planId?: number
+        status?: string
+        startsAt?: string
+        endsAt?: string
+        autoRenew?: boolean
+        paymentMethod?: string
+        paymentId?: string
+
+  - path: /eduadmin/subscriptions/{id}
+    method: DELETE
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data: null
+
+  # INVOICES (eduadmin)
+  - path: /eduadmin/invoices
+    method: GET
+    auth: true
+    queryParams: {}
+    response:
+      success: boolean
+      message: string
+      data:
+        - id?: number
+          tenantId: number
+          subscriptionId?: number
+          invoiceNumber: string
+          amount: number
+          currency: string
+          status: string
+          dueDate: string
+          paidAt?: string
+          paymentGateway?: string
+          paymentReference?: string
+          items?: string
+
+  - path: /eduadmin/invoices
+    method: POST
+    auth: true
+    body:
+      tenantId: number
+      subscriptionId?: number
+      invoiceNumber: string
+      amount: number
+      currency: string
+      status: string # 'pending' | 'paid' | 'failed' | 'refunded'
+      dueDate: string
+      paidAt?: string
+      paymentGateway?: string
+      paymentReference?: string
+      items?: string # JSON string or structured array
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        tenantId: number
+        subscriptionId?: number
+        invoiceNumber: string
+        amount: number
+        currency: string
+        status: string
+        dueDate: string
+        paidAt?: string
+        paymentGateway?: string
+        paymentReference?: string
+        items?: string
+
+  - path: /eduadmin/invoices/{id}
+    method: GET
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        tenantId: number
+        subscriptionId?: number
+        invoiceNumber?: string
+        amount?: number
+        currency?: string
+        status?: string
+        dueDate?: string
+        paidAt?: string
+        paymentGateway?: string
+        paymentReference?: string
+        items?: string
+
+  - path: /eduadmin/invoices/{id}
+    method: PUT
+    auth: true
+    pathParams:
+      id: number
+    body:
+      tenantId?: number
+      subscriptionId?: number
+      invoiceNumber?: string
+      amount?: number
+      currency?: string
+      status?: string
+      dueDate?: string
+      paidAt?: string
+      paymentGateway?: string
+      paymentReference?: string
+      items?: string
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        tenantId?: number
+        subscriptionId?: number
+        invoiceNumber?: string
+        amount?: number
+        currency?: string
+        status?: string
+        dueDate?: string
+        paidAt?: string
+        paymentGateway?: string
+        paymentReference?: string
+        items?: string
+
+  - path: /eduadmin/invoices/{id}
+    method: DELETE
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data: null
+
+  # FEATURES (eduadmin)
+  - path: /eduadmin/features
+    method: GET
+    auth: true
+    queryParams: {}
+    response:
+      success: boolean
+      message: string
+      data:
+        - id?: number
+          name: string
+          slug: string
+          description?: string
+          category: string
+          isEnabled: boolean
+
+  - path: /eduadmin/features
+    method: POST
+    auth: true
+    body:
+      name: string
+      slug: string
+      description?: string
+      category: string
+      isEnabled?: boolean
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        name: string
+        slug: string
+        description?: string
+        category: string
+        isEnabled: boolean
+
+  - path: /eduadmin/features/{id}
+    method: GET
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        name: string
+        slug: string
+        description?: string
+        category: string
+        isEnabled: boolean
+
+  - path: /eduadmin/features/{id}
+    method: PUT
+    auth: true
+    pathParams:
+      id: number
+    body:
+      name?: string
+      slug?: string
+      description?: string
+      category?: string
+      isEnabled?: boolean
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        name?: string
+        slug?: string
+        description?: string
+        category?: string
+        isEnabled?: boolean
+
+  - path: /eduadmin/features/{id}
+    method: DELETE
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data: null
+
+  # PLAN FEATURES (eduadmin)
+  - path: /eduadmin/plan-features
+    method: GET
+    auth: true
+    queryParams: {}
+    response:
+      success: boolean
+      message: string
+      data:
+        - id?: number
+          planId: number
+          featureId: number
+          isEnabled: boolean
+          limitValue?: number
+
+  - path: /eduadmin/plan-features
+    method: POST
+    auth: true
+    body:
+      planId: number
+      featureId: number
+      isEnabled?: boolean
+      limitValue?: number
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        planId: number
+        featureId: number
+        isEnabled: boolean
+        limitValue?: number
+
+  - path: /eduadmin/plan-features/{id}
+    method: DELETE
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data: null
+
+  # AUDIT LOGS (eduadmin)
+  - path: /eduadmin/audit-logs
+    method: GET
+    auth: true
+    queryParams: {}
+    response:
+      success: boolean
+      message: string
+      data:
+        - id?: number
+          tenantId?: number
+          userId?: number
+          action: string
+          resourceType: string
+          resourceId?: number
+          ipAddress?: string
+          userAgent?: string
+          metadata?: string
+
+  - path: /eduadmin/audit-logs
+    method: POST
+    auth: true
+    body:
+      tenantId?: number
+      userId?: number
+      action: string
+      resourceType: string
+      resourceId?: number
+      ipAddress?: string
+      userAgent?: string
+      metadata?: string # JSON string
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        tenantId?: number
+        userId?: number
+        action: string
+        resourceType: string
+        resourceId?: number
+        ipAddress?: string
+        userAgent?: string
+        metadata?: string
+
+  - path: /eduadmin/audit-logs/{id}
+    method: GET
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        tenantId?: number
+        userId?: number
+        action: string
+        resourceType: string
+        resourceId?: number
+        ipAddress?: string
+        userAgent?: string
+        metadata?: string
+
+  # EMAIL LOGS (eduadmin)
+  - path: /eduadmin/email-logs
+    method: GET
+    auth: true
+    queryParams: {}
+    response:
+      success: boolean
+      message: string
+      data:
+        - id?: number
+          tenantId: number
+          recipient: string
+          subject: string
+          bodyPreview?: string
+          template?: string
+          status: string
+          errorMessage?: string
+
+  - path: /eduadmin/email-logs/{id}
+    method: GET
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        tenantId: number
+        recipient: string
+        subject: string
+        bodyPreview?: string
+        template?: string
+        status: string
+        errorMessage?: string
+
+  # SMS LOGS (eduadmin)
+  - path: /eduadmin/sms-logs
+    method: GET
+    auth: true
+    queryParams: {}
+    response:
+      success: boolean
+      message: string
+      data:
+        - id?: number
+          tenantId: number
+          recipient: string
+          message: string
+          senderId?: string
+          messageId?: string
+          cost?: number
+          status: string
+          errorCode?: string
+          errorMessage?: string
+          providerResponse?: string
+
+  - path: /eduadmin/sms-logs/{id}
+    method: GET
+    auth: true
+    pathParams:
+      id: number
+    response:
+      success: boolean
+      message: string
+      data:
+        id?: number
+        tenantId: number
+        recipient: string
+        message: string
+        senderId?: string
+        messageId?: string
+        cost?: number
+        status: string
+        errorCode?: string
+        errorMessage?: string
+        providerResponse?: string
+
+  # TENANT USAGE (eduadmin)
+  - path: /eduadmin/tenant-usage
+    method: GET
+    auth: true
+    queryParams: {}
+    response:
+      success: boolean
+      message: string
+      data:
+        - id?: number
+          tenantId: number
+          featureSlug: string
+          usageCount: number
+          resetDate: string
+
+  - path: /eduadmin/tenant-usage/{tenantId}
+    method: GET
+    auth: true
+    pathParams:
+      tenantId: number
+    response:
+      success: boolean
+      message: string
+      data:
+        - id?: number
+          tenantId: number
+          featureSlug: string
+          usageCount: number
+          resetDate: string
+
+  # CONTACT
+  - path: /contact/send-message
+    method: POST
+    auth: false
+    body:
+      name: string
+      email: string
+      inquiryType: string
+      message: string
+    response:
+      success: boolean
+      message: string
+      data: null
+
+# Notes:
+# - All `eduadmin/*` and `eduadmin/*` routes are treated as authenticated endpoints (require Bearer token).
+# - The `public` onboarding endpoint (/onboarding/school-onboard) is unauthenticated.
+# - For list endpoints, query parameters are not strictly typed here; they accept filter/pagination params as needed.
+# - Use the `APIResponse` envelope to parse responses. See `lib/apiTypes.ts` for the canonical type.
