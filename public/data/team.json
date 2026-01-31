@@ -2,24 +2,25 @@
   {
     "id": 1,
     "name": "Calvince Owino Ochieng",
-    "role": "Founder & CEO — Jalsoft | Co-Founder, SmartEduOps",
-    "bio": "Visionary leader behind SmartEduOps, with expertise in education technology and a passion for transforming African schools through innovative digital solutions. Background in software engineering, systems architecture, and digital product development for real-world African use cases.",
+    "role": "Founder & CEO Jalsoft | Co-Founder",
+    "bio": "Visionary leader behind SmartEduOps, with expertise in education technology and a passion for transforming African schools through innovative digital solutions.",
     "image": "/assets/img/jalikoa1.jpg",
     "social": {
-      "linkedin": "https://linkedin.com/in/calvince-owino",
+      "instagram": "https://instagram.com",
       "twitter": "https://twitter.com/jalsoft",
-      "email": "mailto:d34calvo@gmail.com"
+      "linkedin": "https://linkedin.com/in/calvince-owino"
     }
   },
   {
     "id": 2,
     "name": "Lewis Onsombi Machabe",
-    "role": "Co-Founder — SmartEduOps",
+    "role": "Co-Founder",
     "bio": "Operations and strategy lead, supporting platform deployment, school partnerships, and product alignment with real institutional needs.",
-    "image": "/assets/img/jalikoa2.jpg",
+    "image": "/assets/img/lewis2.jpeg",
     "social": {
-      "linkedin": "https://linkedin.com/in/lewis-onsombi",
-      "email": "mailto:lewis@jalsoft.com"
+      "instagram": "https://instagram.com",
+      "twitter": "https://twitter.com",
+      "linkedin": "https://linkedin.com/in/lewis-onsombi"
     }
   }
 ]

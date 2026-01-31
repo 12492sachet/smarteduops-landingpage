@@ -1,5 +1,5 @@
 // components/sections/HeroSection.tsx
-import Link from 'next/link'
+import Link from "next/link";
 
 export default function HeroSection() {
   return (
@@ -7,10 +7,15 @@ export default function HeroSection() {
       <div className="hero-wrapper">
         <div className="container mb-4">
           <div className="row align-items-center">
-            <div className="col-lg-6 hero-content" data-aos="fade-right" data-aos-delay="100">
+            <div
+              className="col-lg-6 hero-content"
+              data-aos="fade-right"
+              data-aos-delay="100"
+            >
               <h1>The Operating System for African Schools</h1>
               <p>
-                SmartEduOps unifies attendance, finance, academics, analytics, and parent engagement into one intelligent platform.
+                SmartEduOps unifies attendance, finance, academics, analytics,
+                and parent engagement into one intelligent platform.
               </p>
               <div className="stats-row">
                 <div className="stat-item">
@@ -27,15 +32,27 @@ export default function HeroSection() {
                 </div>
               </div>
               <div className="action-buttons">
-                <Link href="#demo" className="btn btn-primary">Request Demo</Link>
-                <Link href="https://lads.sc.ke" target="_blank" className="btn btn-outline-light">View Live System</Link>
+                <Link href="#demo" className="btn btn-primary">
+                  Request Demo
+                </Link>
+                <Link
+                  href="https://lads.sc.ke"
+                  target="_blank"
+                  className="btn btn-outline-light"
+                >
+                  View Live System
+                </Link>
               </div>
             </div>
-            <div className="col-lg-6 hero-media" data-aos="zoom-in" data-aos-delay="200">
-              <img 
-                src="/assets/img/analytics1.png" 
-                alt="SmartEduOps Dashboard" 
-                className="img-fluid main-image" 
+            <div
+              className="col-lg-6 hero-media"
+              data-aos="zoom-in"
+              data-aos-delay="200"
+            >
+              <img
+                src="/assets/img/analytics1.png"
+                alt="SmartEduOps Dashboard"
+                className="img-fluid main-image"
               />
               <div className="image-overlay">
                 <div className="badge-accredited">
@@ -48,7 +65,11 @@ export default function HeroSection() {
         </div>
 
         {/* Feature Cards */}
-        <div className="feature-cards-wrapper mt-2" data-aos="fade-up" data-aos-delay="300">
+        <div
+          className="feature-cards-wrapper mt-2"
+          data-aos="fade-up"
+          data-aos-delay="300"
+        >
           <div className="container">
             <div className="row gy-4">
               <div className="col-lg-4" data-aos="fade-up" data-aos-delay="100">
@@ -58,7 +79,9 @@ export default function HeroSection() {
                   </div>
                   <div className="feature-content">
                     <h3>Attendance Intelligence</h3>
-                    <p>AI-powered early warning for dropouts, truancy, and fraud.</p>
+                    <p>
+                      AI-powered early warning for dropouts, truancy, and fraud.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -69,7 +92,9 @@ export default function HeroSection() {
                   </div>
                   <div className="feature-content">
                     <h3>IPSAS-Aligned Finance</h3>
-                    <p>Fee tracking, reconciliation, and audit-ready reporting.</p>
+                    <p>
+                      Fee tracking, reconciliation, and audit-ready reporting.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -98,15 +123,24 @@ export default function HeroSection() {
               </div>
               <div className="event-info">
                 <h3>SmartEduOps Is Already Running</h3>
-                <p>Actively used by a real school in Kenya. Multi-branch, RBAC, and SMS-enabled.</p>
+                <p>
+                  Actively used by a real school in Kenya. Multi-branch, RBAC,
+                  and SMS-enabled.
+                </p>
               </div>
               <div className="event-action">
-                <a href="https://lads.sc.ke" target="_blank" className="btn-event">Visit Live Platform</a>
+                <a
+                  href="https://lads.sc.ke"
+                  target="_blank"
+                  className="btn-event"
+                >
+                  Visit Live Platform
+                </a>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -19,30 +19,32 @@
   --nav-font: "Poppins",  sans-serif;
 }
 
-/* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
+/* Global Colors – aligned with SmartEduOps logo (dark blue, vibrant green, teal) */
 :root { 
-  --background-color: #f1f5f7; /* Background color for the entire website, including individual sections */
-  --default-color: #010608; /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #011e2c; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #04415f; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
-  --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
-  --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+  --background-color: #f8fafc; /* Light background */
+  --default-color: #1e293b; /* Body text – slate */
+  --heading-color: #0d3b5c; /* Headings – dark blue from logo (Smart, Ops) */
+  --accent-color: #059669; /* Accent – vibrant green from logo (Edu) – buttons, links, highlights */
+  --accent-teal: #0d9488; /* Teal from logo – secondary accent, hovers */
+  --logo-blue: #0d3b5c; /* Dark blue for logo background strip */
+  --surface-color: #ffffff;
+  --contrast-color: #ffffff;
 }
 
 /* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
 :root {
-  --nav-color: #04415f;  /* The default color of the main navmenu links */
-  --nav-hover-color: #2086b8; /* Applied to main navmenu links when they are hovered over or active */
+  --nav-color: #0d3b5c;  /* The default color of the main navmenu links */
+  --nav-hover-color: #059669; /* Applied to main navmenu links when they are hovered over or active */
   --nav-mobile-background-color: #ffffff; /* Used as the background color for mobile navigation menu */
   --nav-dropdown-background-color: #ffffff; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
-  --nav-dropdown-color: #010608; /* Used for navigation links of the dropdown items in the navigation menu. */
-  --nav-dropdown-hover-color: #04415f; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+  --nav-dropdown-color: #1e293b; /* Used for navigation links of the dropdown items in the navigation menu. */
+  --nav-dropdown-hover-color: #059669; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
 }
 
 /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
 
 .light-background {
-  --background-color: #e6edf0;
+  --background-color: #f1f5f9;
   --surface-color: #ffffff;
 }
 
@@ -164,15 +166,16 @@ h6 {
 }
 
 .header .logo {
-  background: var(--accent-color);
+  background: var(--logo-blue);
   position: absolute;
   inset: 0 auto 0 0;
   padding: 0 20px;
 }
 
-.header .logo img {
+.header .logo img.logo-img {
   max-height: 40px;
-  margin-right: 8px;
+  width: auto;
+  object-fit: contain;
 }
 
 .header .logo h1 {
@@ -192,14 +195,21 @@ h6 {
   }
 }
 
-.scrolled .header {
-  box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+/* Global Header on Scroll – white background when scrolled */
+.header.scrolled {
+  --background-color: #ffffff;
+  --default-color: #010608;
+  --heading-color: #011e2c;
+  background-color: #ffffff;
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.08);
 }
 
-/* Global Header on Scroll
-------------------------------*/
-.scrolled .header {
-  --background-color: #ffffff;
+.header.scrolled .header-container {
+  background: #ffffff;
+}
+
+.header.scrolled .logo {
+  background: transparent;
 }
 
 /*--------------------------------------------------------------
@@ -458,9 +468,10 @@ h6 {
   margin-bottom: 25px;
 }
 
-.footer .footer-about .logo img {
+.footer .footer-about .logo img.logo-img {
   max-height: 40px;
-  margin-right: 6px;
+  width: auto;
+  object-fit: contain;
 }
 
 .footer .footer-about .logo span {
@@ -756,6 +767,12 @@ section,
   }
 }
 
+.hero .hero-wrapper .hero-content .hero-logo {
+  max-width: 280px;
+  height: auto;
+  display: block;
+}
+
 .hero .hero-wrapper .hero-content h1 {
   font-size: 3.2rem;
   font-weight: 800;
@@ -901,6 +918,156 @@ section,
 @media (max-width: 992px) {
   .hero .hero-wrapper .hero-media .image-overlay {
     right: 0;
+  }
+}
+
+/*--------------------------------------------------------------
+# Team Section – Meet Our Team (image styles only, centered)
+--------------------------------------------------------------*/
+.team {
+  padding: 60px 0;
+  background: var(--background-color);
+}
+
+.team h2 {
+  text-align: center;
+  margin-bottom: 3rem;
+  color: var(--heading-color);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.team .team__container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.team .team__member {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Image area only – square, grayscale → color on hover, socials slide in */
+.team .team__member-image-wrapper {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid #bea6a0;
+  background: #f1f1ef;
+}
+
+.team .team__member-image {
+  position: absolute;
+  inset: 0;
+}
+
+.team .team__member-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0);
+  transition: 0.3s ease;
+}
+
+.team .team__member:hover .team__member-image img {
+  filter: saturate(1);
+}
+
+/* Socials slide in from the right on hover (image area only) */
+.team .team__member-socials {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: -100%;
+  width: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background: var(--accent-color);
+  border-radius: 1rem 0 0 1rem;
+  box-shadow: -2rem 0 2rem rgba(0, 0, 0, 0.2);
+  transition: 0.3s ease;
+  padding: 12px 8px;
+}
+
+.team .team__member:hover .team__member-socials {
+  right: 0;
+}
+
+.team .team__member-socials a {
+  color: #ffffff;
+  padding: 1rem;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.team .team__member-socials a:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Description: name, role, bio – centered */
+.team .team__member-info {
+  padding: 1.25rem 0.5rem 0;
+  text-align: center;
+}
+
+.team .team__member-info h4 {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.team .team__member-info .team__member-role {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--accent-color);
+  font-weight: 500;
+}
+
+.team .team__member-info .team__member-bio {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--default-color);
+  line-height: 1.5;
+}
+
+/* Team – tablet: stack or keep side by side */
+@media screen and (max-width: 768px) {
+  .team .team__container {
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+  }
+  .team .team__member {
+    max-width: 320px;
+  }
+}
+
+/* Team – phones */
+@media screen and (max-width: 480px) {
+  .team .team__container {
+    gap: 2rem;
+  }
+  .team .team__member-image-wrapper {
+    max-width: 260px;
   }
 }
 
@@ -3241,6 +3408,8 @@ section,
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
+  transform: scale(0.75);
   transition: transform 0.5s;
 }
 

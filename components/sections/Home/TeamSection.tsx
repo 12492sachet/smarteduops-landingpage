@@ -1,39 +1,82 @@
-// components/sections/TeamSection.tsx
+'use client'
+
+import { useState, useEffect } from 'react'
+
+type TeamMember = {
+  id: number
+  name: string
+  role: string
+  bio?: string
+  image: string
+  social?: {
+    instagram?: string
+    twitter?: string
+    linkedin?: string
+  }
+}
+
 export default function TeamSection() {
+  const [team, setTeam] = useState<TeamMember[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetch('/data/team.json')
+      .then((res) => res.json())
+      .then((data) => {
+        setTeam(data)
+        setLoading(false)
+      })
+      .catch(() => setLoading(false))
+  }, [])
+
+  if (loading) {
+    return (
+      <section id="team" className="team section">
+        <h2>Meet Our Team</h2>
+        <div className="container team__container">
+          <p className="text-center text-muted py-5">Loading team...</p>
+        </div>
+      </section>
+    )
+  }
+
   return (
-    <section id="team" className="about section bg-light">
-      <div className="container" data-aos="fade-up">
-        <div className="text-center mb-5">
-          <h2>Our Team</h2>
-        </div>
-        <div className="row justify-content-center">
-          <div className="col-md-5 text-center mb-4">
-            <div className="p-4">
-              <div 
-                className="bg-primary text-white rounded-circle mx-auto mb-3" 
-                style={{ width: '100px', height: '100px', lineHeight: '100px', fontSize: '2rem' }}
-              >
-                CO
+    <section id="team" className="team section">
+      <h2>Meet Our Team</h2>
+      <div className="container team__container">
+        {team.map((member) => (
+          <article key={member.id} className="team__member">
+            <div className="team__member-image-wrapper">
+              <div className="team__member-image">
+                <img src={member.image} alt={member.name} />
               </div>
-              <h4>Calvince Owino Ochieng</h4>
-              <p className="text-muted">Founder & CEO — Jalsoft | Co-Founder, SmartEduOps</p>
-              <p>Visionary leader behind SmartEduOps, with expertise in education technology and a passion for transforming African schools through innovative digital solutions.</p>
+              {member.social && (
+                <div className="team__member-socials">
+                  {member.social.instagram && (
+                    <a href={member.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                      <i className="bi bi-instagram"></i>
+                    </a>
+                  )}
+                  {member.social.twitter && (
+                    <a href={member.social.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                      <i className="bi bi-twitter-x"></i>
+                    </a>
+                  )}
+                  {member.social.linkedin && (
+                    <a href={member.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                      <i className="bi bi-linkedin"></i>
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
-          </div>
-          <div className="col-md-5 text-center mb-4">
-            <div className="p-4">
-              <div 
-                className="bg-primary text-white rounded-circle mx-auto mb-3" 
-                style={{ width: '100px', height: '100px', lineHeight: '100px', fontSize: '2rem' }}
-              >
-                LM
-              </div>
-              <h4>Lewis Onsombi Machabe</h4>
-              <p className="text-muted">Co-Founder — SmartEduOps</p>
-              <p>Operations and strategy lead, supporting platform deployment, school partnerships, and product alignment with real institutional needs.</p>
+            <div className="team__member-info">
+              <h4>{member.name}</h4>
+              <p className="team__member-role">{member.role}</p>
+              {member.bio && <p className="team__member-bio">{member.bio}</p>}
             </div>
-          </div>
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   )

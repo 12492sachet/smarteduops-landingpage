@@ -9,7 +9,7 @@ export default function Footer() {
           {/* About SmartEduOps */}
           <div className="col-lg-4 col-md-6 footer-about">
             <Link href="/" className="logo d-flex align-items-center">
-              <span className="sitename">SmartEduOps</span>
+              <img src="/assets/img/smarteduops-logo.png" alt="SmartEduOps - School Management Systems" className="logo-img" />
             </Link>
             <p className="mt-3">
               The Operating System for African Schools — powering modern, accountable, and data-driven education across the continent.

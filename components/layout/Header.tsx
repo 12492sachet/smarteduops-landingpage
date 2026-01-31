@@ -15,10 +15,10 @@ export default function Header() {
   }, [])
 
   return (
-    <header className={`header d-flex align-items-center sticky-top`}>
+    <header className={`header d-flex align-items-center sticky-top ${scrolled ? 'scrolled' : ''}`}>
       <div className="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-end">
         <Link href="/" className="logo d-flex align-items-center me-auto">
-          <h1 className="sitename">SmartEduOps</h1>
+          <img src="/assets/img/smarteduops-logo.png" alt="SmartEduOps - School Management Systems" className="logo-img" />
         </Link>
         
         <nav id="navmenu" className="navmenu">
