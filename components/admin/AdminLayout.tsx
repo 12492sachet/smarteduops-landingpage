@@ -44,17 +44,12 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const pathname = usePathname()
 
-  // Precise active state detection - prevents parent route matching
   const getIsActive = (href: string) => {
     if (!pathname) return false
     
-    // Exact match always wins
     if (pathname === href) return true
     
-    // For non-dashboard items: only match if path starts with href + "/" 
-    // AND doesn't match another menu item's base path
     if (href !== '/admin/dashboard' && pathname.startsWith(href + '/')) {
-      // Verify no other menu item is a better match
       return !menuItems.some(item => 
         item.href !== href && 
         item.href !== '/admin/dashboard' && 
@@ -62,7 +57,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       )
     }
     
-    // Dashboard ONLY matches exact path
     if (href === '/admin/dashboard') return pathname === '/admin/dashboard'
     
     return false
@@ -215,12 +209,10 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           }
         }
         
-        /* Active indicator enhancement */
         .admin-nav-item.active {
           font-weight: 500;
         }
         
-        /* Smooth icon transition on collapse/expand */
         .admin-nav-item .lucide {
           transition: margin-left 0.3s ease;
         }

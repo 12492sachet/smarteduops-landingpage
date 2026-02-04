@@ -1,11 +1,23 @@
 import { apiGet, apiPost, apiPut, apiDelte } from "@/utils/apiUtils";
 import { APIResponse } from "./apiTypes";
+import { portalApiRoutes } from "./portalApiRoutes";
 
 export const clearAuthData = (): void => {
   localStorage.removeItem("token");
   localStorage.removeItem("refresh_token");
   localStorage.removeItem("csrf_token");
   localStorage.removeItem("user");
+  localStorage.removeItem("portal_role");
+  localStorage.removeItem("portal_tenant_id");
+};
+
+/** Clear only portal-related auth (e.g. on portal logout). */
+export const clearPortalAuth = (): void => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("refresh_token");
+  localStorage.removeItem("user");
+  localStorage.removeItem("portal_role");
+  localStorage.removeItem("portal_tenant_id");
 };
 
 // Helper function to filter out null, undefined, and empty values
@@ -35,7 +47,14 @@ export const authApi = {
 
   refreshToken: async (refreshToken: string): Promise<APIResponse<any>> => {
     return await apiPost('auth/refresh', { refreshToken });
-  }
+  },
+
+  loadAnnouncements: async (params = {}): Promise<APIResponse<any>> => {
+    return await apiGet('announcements', params);
+  },
+  markAnnouncementAsRead: async (payload: { id: string | number }): Promise<APIResponse<any>> => {
+    return await apiPost(`announcements/${payload.id}/markasRead`, {});
+  },
 };
 
 // ==================== ONBOARDING APIs ====================
@@ -285,4 +304,133 @@ export const contactApi = {
   }): Promise<APIResponse<any>> => {
     return await apiPost('contact/send-message', data);
   }
+};
+
+// ==================== PORTAL AUTH (PARENT / TEACHER / STUDENT LOGIN) ====================
+/** After login, backend can return { token, refreshToken?, user, tenantId? }. We store portal_role and portal_tenant_id for tenant-scoped requests. */
+export const portalAuthApi = {
+  parentLogin: async (payload: { admissionNumber?: string; phone?: string; password: string }): Promise<APIResponse<any>> => {
+    const res = await apiPost(portalApiRoutes.parentLogin, {
+      admissionNumber: payload.admissionNumber || payload.phone,
+      password: payload.password,
+    });
+    if (res.success && res.data?.token) {
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("user", JSON.stringify(res.data.user || {}));
+      if (res.data.refresh_token) localStorage.setItem("refresh_token", res.data.refresh_token);
+      localStorage.setItem("portal_role", "parents");
+      if (res.data.tenantId != null) localStorage.setItem("portal_tenant_id", String(res.data.tenantId));
+      else if (res.data.user?.tenantId != null) localStorage.setItem("portal_tenant_id", String(res.data.user.tenantId));
+    }
+    return res;
+  },
+  teacherLogin: async (payload: { email: string; password: string }): Promise<APIResponse<any>> => {
+    const res = await apiPost(portalApiRoutes.teacherLogin, payload);
+    if (res.success && res.data?.token) {
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("user", JSON.stringify(res.data.user || {}));
+      if (res.data.refresh_token) localStorage.setItem("refresh_token", res.data.refresh_token);
+      localStorage.setItem("portal_role", "teachers");
+      if (res.data.tenantId != null) localStorage.setItem("portal_tenant_id", String(res.data.tenantId));
+      else if (res.data.user?.tenantId != null) localStorage.setItem("portal_tenant_id", String(res.data.user.tenantId));
+    }
+    return res;
+  },
+  studentLogin: async (payload: { admissionNumber: string; password: string }): Promise<APIResponse<any>> => {
+    const res = await apiPost(portalApiRoutes.studentLogin, payload);
+    if (res.success && res.data?.token) {
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("user", JSON.stringify(res.data.user || {}));
+      if (res.data.refresh_token) localStorage.setItem("refresh_token", res.data.refresh_token);
+      localStorage.setItem("portal_role", "students");
+      if (res.data.tenantId != null) localStorage.setItem("portal_tenant_id", String(res.data.tenantId));
+      else if (res.data.user?.tenantId != null) localStorage.setItem("portal_tenant_id", String(res.data.user.tenantId));
+    }
+    return res;
+  },
+};
+
+// ==================== PORTAL (PARENT / TEACHER / STUDENT) APIs ====================
+// Uses same apiClient; X-Tenant-Id is added by apiClient when portal_tenant_id is set.
+export const parentApi = {
+  loadDash: async (): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.parentDash);
+  },
+  loadChild: async (): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.parendStd);
+  },
+  loadChildFees: async (): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.feesIndex);
+  },
+  loadTotalPaid: async (): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.totalPaid);
+  },
+  handlePayFee: async (paymentMeta: any): Promise<APIResponse<any>> => {
+    return await apiPost(portalApiRoutes.payFees, paymentMeta);
+  },
+  editAccount: async (accountData: any): Promise<APIResponse<any>> => {
+    return await apiPost(portalApiRoutes.editAccount, accountData);
+  },
+  editPassword: async (passwordData: any): Promise<APIResponse<any>> => {
+    return await apiPost(portalApiRoutes.updateParentPass, passwordData);
+  },
+  updateImage: async (imageData: any): Promise<APIResponse<any>> => {
+    return await apiPost(portalApiRoutes.updateImage, imageData);
+  },
+  updateChildImage: async (imageData: any): Promise<APIResponse<any>> => {
+    return await apiPost(portalApiRoutes.updateChildImage, imageData);
+  },
+  loadAttendance: async (): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.viewChildAttendance);
+  },
+  loadResults: async (params = {}): Promise<APIResponse<any>> => {
+    const filtered = filterParams(params);
+    return await apiGet('parent/exam-results', filtered);
+  },
+  loadExamsAcademisYears: async (): Promise<APIResponse<any>> => {
+    return await apiGet('exams/academicYears');
+  },
+  generateReceiptData: async (params = {}): Promise<APIResponse<any>> => {
+    const filtered = filterParams(params);
+    return await apiGet('parent/receipts/generate', filtered);
+  },
+};
+
+export const teacherApi = {
+  loadDash: async (): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.teacherDash);
+  },
+  loadClasses: async (params = {}): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.teacherClasses, filterParams(params));
+  },
+  loadStudents: async (params = {}): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.teacherStudents, filterParams(params));
+  },
+  loadAttendance: async (params = {}): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.teacherAttendance, filterParams(params));
+  },
+  loadHomework: async (params = {}): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.teacherHomework, filterParams(params));
+  },
+};
+
+export const studentApi = {
+  loadDash: async (): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.studentDash);
+  },
+  loadProfile: async (): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.studentProfile);
+  },
+  loadAttendance: async (params = {}): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.studentAttendance, filterParams(params));
+  },
+  loadGrades: async (params = {}): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.studentGrades, filterParams(params));
+  },
+  loadAssignments: async (params = {}): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.studentAssignments, filterParams(params));
+  },
+  loadTimetable: async (params = {}): Promise<APIResponse<any>> => {
+    return await apiGet(portalApiRoutes.studentTimetable, filterParams(params));
+  },
 };
