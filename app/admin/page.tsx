@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Mail, Lock, LogIn, Eye, EyeOff } from 'lucide-react'
-
+import { authApi } from '@/lib/api'
 export default function LoginPage() {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
@@ -21,14 +21,15 @@ export default function LoginPage() {
     setLoading(true)
 
     try {
-      // TODO: Replace with actual API call
-      console.log('Logging in:', formData)
       
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000))
+      const res = await authApi.login(formData);
+      if(res.success){
+          router.push('/admin/dashboard');
+      } else {
+
+      }
       
-      // Redirect to admin dashboard
-      router.push('/admin/dashboard')
+      
     } catch (err: any) {
       setError(err.message || 'Invalid email or password')
     } finally {

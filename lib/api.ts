@@ -30,7 +30,12 @@ const filterParams = (params: any = {}): any => {
 // ==================== AUTH APIs ====================
 export const authApi = {
   login: async (credentials: { email: string; password: string }): Promise<APIResponse<any>> => {
-    return await apiPost('auth/login', credentials);
+    const res = await apiPost<any>('auth/login', credentials);
+    if(res.success){
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("user", JSON.stringify(res.data.user));
+    }
+    return res;
   },
 
   forgotPassword: async (email: string): Promise<APIResponse<any>> => {
