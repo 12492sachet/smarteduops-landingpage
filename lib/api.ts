@@ -311,50 +311,6 @@ export const contactApi = {
   }
 };
 
-// ==================== PORTAL AUTH (PARENT / TEACHER / STUDENT LOGIN) ====================
-/** After login, backend can return { token, refreshToken?, user, tenantId? }. We store portal_role and portal_tenant_id for tenant-scoped requests. */
-export const portalAuthApi = {
-  parentLogin: async (payload: { admissionNumber?: string; phone?: string; password: string }): Promise<APIResponse<any>> => {
-    const res = await apiPost(portalApiRoutes.parentLogin, {
-      admissionNumber: payload.admissionNumber || payload.phone,
-      password: payload.password,
-    });
-    if (res.success && res.data?.token) {
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(res.data.user || {}));
-      if (res.data.refresh_token) localStorage.setItem("refresh_token", res.data.refresh_token);
-      localStorage.setItem("portal_role", "parents");
-      if (res.data.tenantId != null) localStorage.setItem("portal_tenant_id", String(res.data.tenantId));
-      else if (res.data.user?.tenantId != null) localStorage.setItem("portal_tenant_id", String(res.data.user.tenantId));
-    }
-    return res;
-  },
-  teacherLogin: async (payload: { email: string; password: string }): Promise<APIResponse<any>> => {
-    const res = await apiPost(portalApiRoutes.teacherLogin, payload);
-    if (res.success && res.data?.token) {
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(res.data.user || {}));
-      if (res.data.refresh_token) localStorage.setItem("refresh_token", res.data.refresh_token);
-      localStorage.setItem("portal_role", "teachers");
-      if (res.data.tenantId != null) localStorage.setItem("portal_tenant_id", String(res.data.tenantId));
-      else if (res.data.user?.tenantId != null) localStorage.setItem("portal_tenant_id", String(res.data.user.tenantId));
-    }
-    return res;
-  },
-  studentLogin: async (payload: { admissionNumber: string; password: string }): Promise<APIResponse<any>> => {
-    const res = await apiPost(portalApiRoutes.studentLogin, payload);
-    if (res.success && res.data?.token) {
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(res.data.user || {}));
-      if (res.data.refresh_token) localStorage.setItem("refresh_token", res.data.refresh_token);
-      localStorage.setItem("portal_role", "students");
-      if (res.data.tenantId != null) localStorage.setItem("portal_tenant_id", String(res.data.tenantId));
-      else if (res.data.user?.tenantId != null) localStorage.setItem("portal_tenant_id", String(res.data.user.tenantId));
-    }
-    return res;
-  },
-};
-
 // ==================== PORTAL (PARENT / TEACHER / STUDENT) APIs ====================
 // Uses same apiClient; X-Tenant-Id is added by apiClient when portal_tenant_id is set.
 export const parentApi = {
