@@ -131,7 +131,7 @@ export default function ContactPage() {
                     </div>
                     <div className="contact-text">
                       <h4>Live Platform</h4>
-                      <p><a href="https://lads.sc.ke" target="_blank" rel="noopener noreferrer">lads.sc.ke</a></p>
+                      <p><a href="https://smarteduops.com" target="_blank" rel="noopener noreferrer">smarteduops.com</a></p>
                     </div>
                   </div>
                 </div>
