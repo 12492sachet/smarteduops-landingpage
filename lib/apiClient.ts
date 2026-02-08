@@ -58,14 +58,6 @@ apiClient.interceptors.request.use(
       config.headers.Authorization = `Bearer ${token}`;
     }
 
-    // Tenant/school scope for portal users (multi-tenant)
-    if (typeof window !== "undefined") {
-      const tenantId = localStorage.getItem("portal_tenant_id");
-      if (tenantId) {
-        config.headers["X-Tenant-Id"] = tenantId;
-      }
-    }
-
     // Attach fingerprint
     const fingerprint = await loadFingerprint();
     config.headers["X-Fingerprint"] = fingerprint;
@@ -103,10 +95,9 @@ apiClient.interceptors.response.use(
       }
 
       const refreshToken = localStorage.getItem("refresh_token");
-      const portalRole = typeof window !== "undefined" ? localStorage.getItem("portal_role") : null;
       if (!refreshToken) {
         clearAuthData();
-        redirectToLogin(portalRole || undefined);
+        redirectToLogin();
         return Promise.reject(error);
       }
 
@@ -117,7 +108,7 @@ apiClient.interceptors.response.use(
         const fingerprint = await loadFingerprint();
 
         const refreshResponse = await axios.post(
-          "https://api.lads.sc.ke/",
+          "https://api.lads.sc.ke/refresh_token",
           { refresh_token: refreshToken },
           {
             headers: {
@@ -146,8 +137,7 @@ apiClient.interceptors.response.use(
         processQueue(refreshError);
         isRefreshing = false;
         clearAuthData();
-        const portalRole = typeof window !== "undefined" ? localStorage.getItem("portal_role") : null;
-        redirectToLogin(portalRole || undefined);
+        redirectToLogin();
         return Promise.reject(refreshError);
       }
     }
@@ -159,12 +149,8 @@ apiClient.interceptors.response.use(
 // =======================
 // Redirect helper
 // =======================
-function redirectToLogin(portalRole?: string | null) {
-  if (portalRole) {
-    window.location.href = "/portal/login?role=" + encodeURIComponent(portalRole);
-  } else {
+function redirectToLogin() {
     window.location.href = "/admin/login";
-  }
   clearAuthData();
 }
 

@@ -11,11 +11,9 @@ import { globalUsersApi } from '@/lib/api'
 interface GlobalUser {
   id?: number
   email: string
-  passwordHash: string
   fullName: string
   role: 'super_admin' | 'support' | 'sales' | 'billing'
   isActive: boolean
-  requires2fa: boolean
   lastLoginAt?: string
 }
 
@@ -30,11 +28,9 @@ export default function GlobalUsersPage() {
   })
   const [formData, setFormData] = useState<Partial<GlobalUser>>({
     email: '',
-    passwordHash: '',
     fullName: '',
     role: 'support',
     isActive: true,
-    requires2fa: false
   })
 
   useEffect(() => {
@@ -52,11 +48,9 @@ export default function GlobalUsersPage() {
     setEditingUser(null)
     setFormData({
       email: '',
-      passwordHash: '',
       fullName: '',
       role: 'support',
-      isActive: true,
-      requires2fa: false
+      isActive: true
     })
     setIsModalOpen(true)
   }
@@ -143,15 +137,6 @@ export default function GlobalUsersPage() {
       )
     },
     {
-      key: 'requires2fa',
-      label: '2FA',
-      render: (item: GlobalUser) => (
-        <span className={`badge bg-${item.requires2fa ? 'info' : 'secondary'}`}>
-          {item.requires2fa ? 'Enabled' : 'Disabled'}
-        </span>
-      )
-    },
-    {
       key: 'lastLoginAt',
       label: 'Last Login',
       render: (item: GlobalUser) => formatDate(item.lastLoginAt)
@@ -209,18 +194,6 @@ export default function GlobalUsersPage() {
               required
             />
           </div>
-          {!editingUser && (
-            <div className="col-md-6">
-              <label className="form-label">Password *</label>
-              <input
-                type="password"
-                className="form-control"
-                value={formData.passwordHash || ''}
-                onChange={(e) => setFormData({ ...formData, passwordHash: e.target.value })}
-                required
-              />
-            </div>
-          )}
           <div className="col-md-6">
             <label className="form-label">Role *</label>
             <select
@@ -244,17 +217,6 @@ export default function GlobalUsersPage() {
                 onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
               />
               <label className="form-check-label">Active</label>
-            </div>
-          </div>
-          <div className="col-md-6">
-            <div className="form-check mt-4">
-              <input
-                className="form-check-input"
-                type="checkbox"
-                checked={formData.requires2fa ?? false}
-                onChange={(e) => setFormData({ ...formData, requires2fa: e.target.checked })}
-              />
-              <label className="form-check-label">Requires 2FA</label>
             </div>
           </div>
         </div>

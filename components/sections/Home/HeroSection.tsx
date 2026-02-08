@@ -36,7 +36,7 @@ export default function HeroSection() {
                   Request Demo
                 </Link>
                 <Link
-                  href="https://lads.sc.ke"
+                  href="https://smarteduops.com"
                   target="_blank"
                   className="btn btn-outline-light"
                 >
@@ -130,7 +130,7 @@ export default function HeroSection() {
               </div>
               <div className="event-action">
                 <a
-                  href="https://lads.sc.ke"
+                  href="https://smarteduops.com"
                   target="_blank"
                   className="btn-event"
                 >

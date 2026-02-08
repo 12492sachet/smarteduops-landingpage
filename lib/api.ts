@@ -92,23 +92,23 @@ export const dashboardApi = {
 export const tenantsApi = {
   list: async (params = {}): Promise<APIResponse<any>> => {
     const filteredParams = filterParams(params);
-    return await apiGet('ssadmin/tenants', filteredParams);
+    return await apiGet('eduadmin/tenants', filteredParams);
   },
 
   get: async (id: number): Promise<APIResponse<any>> => {
-    return await apiGet(`ssadmin/tenants/${id}`);
+    return await apiGet(`eduadmin/tenants/${id}`);
   },
 
   create: async (data: any): Promise<APIResponse<any>> => {
-    return await apiPost('ssadmin/tenants', data);
+    return await apiPost('eduadmin/tenants', data);
   },
 
   update: async (id: number, data: any): Promise<APIResponse<any>> => {
-    return await apiPut(`ssadmin/tenants/${id}`, data);
+    return await apiPut(`eduadmin/tenants/${id}`, data);
   },
 
   delete: async (id: number): Promise<APIResponse<any>> => {
-    return await apiDelte(`ssadmin/tenants/${id}`, {});
+    return await apiDelte(`eduadmin/tenants/${id}`, {});
   }
 };
 
@@ -116,23 +116,23 @@ export const tenantsApi = {
 export const globalUsersApi = {
   list: async (params = {}): Promise<APIResponse<any>> => {
     const filteredParams = filterParams(params);
-    return await apiGet('ssadmin/users', filteredParams);
+    return await apiGet('eduadmin/users', filteredParams);
   },
 
   get: async (id: number): Promise<APIResponse<any>> => {
-    return await apiGet(`ssadmin/users/${id}`);
+    return await apiGet(`eduadmin/users/${id}`);
   },
 
   create: async (data: any): Promise<APIResponse<any>> => {
-    return await apiPost('ssadmin/users', data);
+    return await apiPost('eduadmin/users', data);
   },
 
   update: async (id: number, data: any): Promise<APIResponse<any>> => {
-    return await apiPut(`ssadmin/users/${id}`, data);
+    return await apiPut(`eduadmin/users/${id}`, data);
   },
 
   delete: async (id: number): Promise<APIResponse<any>> => {
-    return await apiDelte(`ssadmin/users/${id}`, {});
+    return await apiDelte(`eduadmin/users/${id}`, {});
   }
 };
 
@@ -140,23 +140,23 @@ export const globalUsersApi = {
 export const plansApi = {
   list: async (params = {}): Promise<APIResponse<any>> => {
     const filteredParams = filterParams(params);
-    return await apiGet('ssadmin/plans', filteredParams);
+    return await apiGet('eduadmin/plans', filteredParams);
   },
 
   get: async (id: number): Promise<APIResponse<any>> => {
-    return await apiGet(`ssadmin/plans/${id}`);
+    return await apiGet(`eduadmin/plans/${id}`);
   },
 
   create: async (data: any): Promise<APIResponse<any>> => {
-    return await apiPost('ssadmin/plans', data);
+    return await apiPost('eduadmin/plans', data);
   },
 
   update: async (id: number, data: any): Promise<APIResponse<any>> => {
-    return await apiPut(`ssadmin/plans/${id}`, data);
+    return await apiPut(`eduadmin/plans/${id}`, data);
   },
 
   delete: async (id: number): Promise<APIResponse<any>> => {
-    return await apiDelte(`ssadmin/plans/${id}`, {});
+    return await apiDelte(`eduadmin/plans/${id}`, {});
   }
 };
 
@@ -164,23 +164,23 @@ export const plansApi = {
 export const subscriptionsApi = {
   list: async (params = {}): Promise<APIResponse<any>> => {
     const filteredParams = filterParams(params);
-    return await apiGet('ssadmin/subscriptions', filteredParams);
+    return await apiGet('eduadmin/subscriptions', filteredParams);
   },
 
   get: async (id: number): Promise<APIResponse<any>> => {
-    return await apiGet(`ssadmin/subscriptions/${id}`);
+    return await apiGet(`eduadmin/subscriptions/${id}`);
   },
 
   create: async (data: any): Promise<APIResponse<any>> => {
-    return await apiPost('ssadmin/subscriptions', data);
+    return await apiPost('eduadmin/subscriptions', data);
   },
 
   update: async (id: number, data: any): Promise<APIResponse<any>> => {
-    return await apiPut(`ssadmin/subscriptions/${id}`, data);
+    return await apiPut(`eduadmin/subscriptions/${id}`, data);
   },
 
   delete: async (id: number): Promise<APIResponse<any>> => {
-    return await apiDelte(`ssadmin/subscriptions/${id}`, {});
+    return await apiDelte(`eduadmin/subscriptions/${id}`, {});
   }
 };
 
@@ -188,23 +188,23 @@ export const subscriptionsApi = {
 export const invoicesApi = {
   list: async (params = {}): Promise<APIResponse<any>> => {
     const filteredParams = filterParams(params);
-    return await apiGet('ssadmin/invoices', filteredParams);
+    return await apiGet('eduadmin/invoices', filteredParams);
   },
 
   get: async (id: number): Promise<APIResponse<any>> => {
-    return await apiGet(`ssadmin/invoices/${id}`);
+    return await apiGet(`eduadmin/invoices/${id}`);
   },
 
   create: async (data: any): Promise<APIResponse<any>> => {
-    return await apiPost('ssadmin/invoices', data);
+    return await apiPost('eduadmin/invoices', data);
   },
 
   update: async (id: number, data: any): Promise<APIResponse<any>> => {
-    return await apiPut(`ssadmin/invoices/${id}`, data);
+    return await apiPut(`eduadmin/invoices/${id}`, data);
   },
 
   delete: async (id: number): Promise<APIResponse<any>> => {
-    return await apiDelte(`ssadmin/invoices/${id}`, {});
+    return await apiDelte(`eduadmin/invoices/${id}`, {});
   }
 };
 
@@ -212,23 +212,23 @@ export const invoicesApi = {
 export const featuresApi = {
   list: async (params = {}): Promise<APIResponse<any>> => {
     const filteredParams = filterParams(params);
-    return await apiGet('ssadmin/features', filteredParams);
+    return await apiGet('eduadmin/features', filteredParams);
   },
 
   get: async (id: number): Promise<APIResponse<any>> => {
-    return await apiGet(`ssadmin/features/${id}`);
+    return await apiGet(`eduadmin/features/${id}`);
   },
 
   create: async (data: any): Promise<APIResponse<any>> => {
-    return await apiPost('ssadmin/features', data);
+    return await apiPost('eduadmin/features', data);
   },
 
   update: async (id: number, data: any): Promise<APIResponse<any>> => {
-    return await apiPut(`ssadmin/features/${id}`, data);
+    return await apiPut(`eduadmin/features/${id}`, data);
   },
 
   delete: async (id: number): Promise<APIResponse<any>> => {
-    return await apiDelte(`ssadmin/features/${id}`, {});
+    return await apiDelte(`eduadmin/features/${id}`, {});
   }
 };
 
@@ -236,15 +236,15 @@ export const featuresApi = {
 export const planFeaturesApi = {
   list: async (params = {}): Promise<APIResponse<any>> => {
     const filteredParams = filterParams(params);
-    return await apiGet('ssadmin/plan-features', filteredParams);
+    return await apiGet('eduadmin/plan-features', filteredParams);
   },
 
   create: async (data: any): Promise<APIResponse<any>> => {
-    return await apiPost('ssadmin/plan-features', data);
+    return await apiPost('eduadmin/plan-features', data);
   },
 
   delete: async (id: number): Promise<APIResponse<any>> => {
-    return await apiDelte(`ssadmin/plan-features/${id}`, {});
+    return await apiDelte(`eduadmin/plan-features/${id}`, {});
   }
 };
 
@@ -252,15 +252,15 @@ export const planFeaturesApi = {
 export const auditLogsApi = {
   list: async (params = {}): Promise<APIResponse<any>> => {
     const filteredParams = filterParams(params);
-    return await apiGet('ssadmin/audit-logs', filteredParams);
+    return await apiGet('eduadmin/audit-logs', filteredParams);
   },
 
   get: async (id: number): Promise<APIResponse<any>> => {
-    return await apiGet(`ssadmin/audit-logs/${id}`);
+    return await apiGet(`eduadmin/audit-logs/${id}`);
   },
 
   create: async (data: any): Promise<APIResponse<any>> => {
-    return await apiPost('ssadmin/audit-logs', data);
+    return await apiPost('eduadmin/audit-logs', data);
   }
 };
 
@@ -268,11 +268,11 @@ export const auditLogsApi = {
 export const emailLogsApi = {
   list: async (params = {}): Promise<APIResponse<any>> => {
     const filteredParams = filterParams(params);
-    return await apiGet('ssadmin/email-logs', filteredParams);
+    return await apiGet('eduadmin/email-logs', filteredParams);
   },
 
   get: async (id: number): Promise<APIResponse<any>> => {
-    return await apiGet(`ssadmin/email-logs/${id}`);
+    return await apiGet(`eduadmin/email-logs/${id}`);
   }
 };
 
@@ -280,11 +280,11 @@ export const emailLogsApi = {
 export const smsLogsApi = {
   list: async (params = {}): Promise<APIResponse<any>> => {
     const filteredParams = filterParams(params);
-    return await apiGet('ssadmin/sms-logs', filteredParams);
+    return await apiGet('eduadmin/sms-logs', filteredParams);
   },
 
   get: async (id: number): Promise<APIResponse<any>> => {
-    return await apiGet(`ssadmin/sms-logs/${id}`);
+    return await apiGet(`eduadmin/sms-logs/${id}`);
   }
 };
 
@@ -292,11 +292,11 @@ export const smsLogsApi = {
 export const tenantUsageApi = {
   list: async (params = {}): Promise<APIResponse<any>> => {
     const filteredParams = filterParams(params);
-    return await apiGet('ssadmin/tenant-usage', filteredParams);
+    return await apiGet('eduadmin/tenant-usage', filteredParams);
   },
 
   get: async (tenantId: number): Promise<APIResponse<any>> => {
-    return await apiGet(`ssadmin/tenant-usage/${tenantId}`);
+    return await apiGet(`eduadmin/tenant-usage/${tenantId}`);
   }
 };
 // ==================== CONTACT FORM APIs ====================
@@ -309,89 +309,4 @@ export const contactApi = {
   }): Promise<APIResponse<any>> => {
     return await apiPost('contact/send-message', data);
   }
-};
-
-// ==================== PORTAL (PARENT / TEACHER / STUDENT) APIs ====================
-// Uses same apiClient; X-Tenant-Id is added by apiClient when portal_tenant_id is set.
-export const parentApi = {
-  loadDash: async (): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.parentDash);
-  },
-  loadChild: async (): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.parendStd);
-  },
-  loadChildFees: async (): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.feesIndex);
-  },
-  loadTotalPaid: async (): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.totalPaid);
-  },
-  handlePayFee: async (paymentMeta: any): Promise<APIResponse<any>> => {
-    return await apiPost(portalApiRoutes.payFees, paymentMeta);
-  },
-  editAccount: async (accountData: any): Promise<APIResponse<any>> => {
-    return await apiPost(portalApiRoutes.editAccount, accountData);
-  },
-  editPassword: async (passwordData: any): Promise<APIResponse<any>> => {
-    return await apiPost(portalApiRoutes.updateParentPass, passwordData);
-  },
-  updateImage: async (imageData: any): Promise<APIResponse<any>> => {
-    return await apiPost(portalApiRoutes.updateImage, imageData);
-  },
-  updateChildImage: async (imageData: any): Promise<APIResponse<any>> => {
-    return await apiPost(portalApiRoutes.updateChildImage, imageData);
-  },
-  loadAttendance: async (): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.viewChildAttendance);
-  },
-  loadResults: async (params = {}): Promise<APIResponse<any>> => {
-    const filtered = filterParams(params);
-    return await apiGet('parent/exam-results', filtered);
-  },
-  loadExamsAcademisYears: async (): Promise<APIResponse<any>> => {
-    return await apiGet('exams/academicYears');
-  },
-  generateReceiptData: async (params = {}): Promise<APIResponse<any>> => {
-    const filtered = filterParams(params);
-    return await apiGet('parent/receipts/generate', filtered);
-  },
-};
-
-export const teacherApi = {
-  loadDash: async (): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.teacherDash);
-  },
-  loadClasses: async (params = {}): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.teacherClasses, filterParams(params));
-  },
-  loadStudents: async (params = {}): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.teacherStudents, filterParams(params));
-  },
-  loadAttendance: async (params = {}): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.teacherAttendance, filterParams(params));
-  },
-  loadHomework: async (params = {}): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.teacherHomework, filterParams(params));
-  },
-};
-
-export const studentApi = {
-  loadDash: async (): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.studentDash);
-  },
-  loadProfile: async (): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.studentProfile);
-  },
-  loadAttendance: async (params = {}): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.studentAttendance, filterParams(params));
-  },
-  loadGrades: async (params = {}): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.studentGrades, filterParams(params));
-  },
-  loadAssignments: async (params = {}): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.studentAssignments, filterParams(params));
-  },
-  loadTimetable: async (params = {}): Promise<APIResponse<any>> => {
-    return await apiGet(portalApiRoutes.studentTimetable, filterParams(params));
-  },
 };

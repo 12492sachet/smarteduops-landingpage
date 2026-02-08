@@ -6,7 +6,7 @@ export default function CTASection() {
         <h2>Build the Future of Education with Us</h2>
         <p className="lead">Whether you're a school or an investor — let's talk.</p>
         <a 
-          href="mailto:info@jalsoft.com" 
+          href="mailto:info@smarteduops.com" 
           className="btn btn-light btn-lg mt-3"
         >
           Contact Us

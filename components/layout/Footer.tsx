@@ -16,8 +16,8 @@ export default function Footer() {
             </p>
             <div className="footer-contact pt-3">
               <p><strong>Phone:</strong> <span>+254 799 311 413</span></p>
-              <p><strong>Email:</strong> <span>info@jalsoft.com</span></p>
-              <p><strong>Live Platform:</strong> <a href="https://lads.sc.ke" target="_blank" rel="noopener noreferrer">lads.sc.ke</a></p>
+              <p><strong>Email:</strong> <span>info@smarteduops.com</span></p>
+              <p><strong>Live Platform:</strong> <a href="https://smarteduops.com" target="_blank" rel="noopener noreferrer">smarteduops.com</a></p>
             </div>
             <div className="social-links d-flex mt-4">
               {/* Add your actual social links when ready */}
