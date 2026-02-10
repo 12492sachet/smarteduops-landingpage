@@ -299,6 +299,14 @@ export const tenantUsageApi = {
     return await apiGet(`eduadmin/tenant-usage/${tenantId}`);
   }
 };
+// ==================== EXAM RESULTS (STUDENT MARKS) ====================
+export const examResultsApi = {
+  list: async (params = {}): Promise<APIResponse<any>> => {
+    const filteredParams = filterParams(params);
+    return await apiGet('eduadmin/exam-results', filteredParams);
+  },
+};
+
 // ==================== CONTACT FORM APIs ====================
 export const contactApi = {
   sendMessage: async (data: {

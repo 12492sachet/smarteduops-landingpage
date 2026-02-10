@@ -1,146 +1,88 @@
-// components/sections/HeroSection.tsx
+// components/sections/Home/HeroSection.tsx – myschool-style slider (sr7-slide structure): bg image, text-gradient tagline, CTA with flaticon-right-arrow
+"use client";
+
 import Link from "next/link";
+import { useState, useEffect } from "react";
+
+const SLIDES = [
+  {
+    bg: "/assets/myschool/uploads/2024/12/Myschool-Slider-Banners.jpg",
+    tagline: "We make it happen ~",
+    titleLine1: "Easily Manage your",
+    titleLine2: "institution data here.",
+    desc: "Enjoy enhanced academics, accounting, students, staff among other modules in SmartEduOps.",
+    cta: "Get Started",
+    ctaHref: "/contact",
+  },
+  {
+    bg: "/assets/myschool/uploads/2024/12/Myschool-Slider-Banners1.jpg",
+    tagline: "Choose The Best ~",
+    titleLine1: "Go Digital. Choose",
+    titleLine2: "SmartEduOps!",
+    desc: "Streamline your institution needs with one of the most affordable systems in Kenya.",
+    cta: "Get A Quote",
+    ctaHref: "/#pricing",
+  },
+];
 
 export default function HeroSection() {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setCurrent((c) => (c + 1) % SLIDES.length), 6000);
+    return () => clearInterval(t);
+  }, []);
+
   return (
-    <section id="hero" className="hero section">
-      <div className="hero-wrapper">
-        <div className="container mb-4">
-          <div className="row align-items-center">
-            <div
-              className="col-lg-6 hero-content"
-              data-aos="fade-right"
-              data-aos-delay="100"
-            >
-              <h1>The Operating System for African Schools</h1>
-              <p>
-                SmartEduOps unifies attendance, finance, academics, analytics,
-                and parent engagement into one intelligent platform.
-              </p>
-              <div className="stats-row">
-                <div className="stat-item">
-                  <span className="stat-number">100,000+</span>
-                  <span className="stat-label">Schools in Africa</span>
-                </div>
-                <div className="stat-item">
-                  <span className="stat-number">Live</span>
-                  <span className="stat-label">In Production</span>
-                </div>
-                <div className="stat-item">
-                  <span className="stat-number">IPSAS</span>
-                  <span className="stat-label">Compliant</span>
-                </div>
-              </div>
-              <div className="action-buttons">
-                <Link href="#demo" className="btn btn-primary">
-                  Request Demo
-                </Link>
-                <Link
-                  href="https://smarteduops.com"
-                  target="_blank"
-                  className="btn btn-outline-light"
-                >
-                  View Live System
-                </Link>
-              </div>
-            </div>
-            <div
-              className="col-lg-6 hero-media"
-              data-aos="zoom-in"
-              data-aos-delay="200"
-            >
-              <img
-                src="/assets/img/analytics1.png"
-                alt="SmartEduOps Dashboard"
-                className="img-fluid main-image"
-              />
-              <div className="image-overlay">
-                <div className="badge-accredited">
-                  <i className="bi bi-patch-check-fill"></i>
-                  <span>Live in Kenya</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Feature Cards */}
+    <section id="hero" className="hero hero-full hero-slider">
+      {SLIDES.map((slide, i) => (
         <div
-          className="feature-cards-wrapper mt-2"
-          data-aos="fade-up"
-          data-aos-delay="300"
+          key={i}
+          className={`hero-slide ${i === current ? "active" : ""}`}
+          data-key={i}
+          aria-hidden={i !== current}
         >
-          <div className="container">
-            <div className="row gy-4">
-              <div className="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                <div className="feature-card">
-                  <div className="feature-icon">
-                    <i className="bi bi-people-fill"></i>
-                  </div>
-                  <div className="feature-content">
-                    <h3>Attendance Intelligence</h3>
-                    <p>
-                      AI-powered early warning for dropouts, truancy, and fraud.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                <div className="feature-card active">
-                  <div className="feature-icon">
-                    <i className="bi bi-cash-coin"></i>
-                  </div>
-                  <div className="feature-content">
-                    <h3>IPSAS-Aligned Finance</h3>
-                    <p>
-                      Fee tracking, reconciliation, and audit-ready reporting.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                <div className="feature-card">
-                  <div className="feature-icon">
-                    <i className="bi bi-phone"></i>
-                  </div>
-                  <div className="feature-content">
-                    <h3>Parent SMS & Payments</h3>
-                    <p>Real-time alerts and remote fee payments via mobile.</p>
-                  </div>
-                </div>
+          <div
+            className="hero-slide-bg"
+            style={{ backgroundImage: `url(${slide.bg})` }}
+            aria-hidden
+          />
+          <div className="hero-full-overlay" aria-hidden />
+          <div className="hero-full-inner">
+            <div className="container">
+              <div className="hero-full-content">
+                <span className="hero-pill">{slide.tagline}</span>
+                <h1 className="hero-full-title">
+                  {slide.titleLine1}
+                  <br />
+                  {slide.titleLine2}
+                </h1>
+                <p className="hero-full-desc">{slide.desc}</p>
+                <Link href={slide.ctaHref} className="btn btn-hero-cta-full">
+                  {slide.cta} <i className="flaticon flaticon-right-arrow space-left" aria-hidden />
+                </Link>
               </div>
             </div>
           </div>
         </div>
+      ))}
 
-        {/* Upcoming Event */}
-        <div className="upcoming-event" data-aos="fade-up" data-aos-delay="400">
-          <div className="container">
-            <div className="event-content">
-              <div className="event-date">
-                <span className="day">NOW</span>
-                <span className="month">LIVE</span>
-              </div>
-              <div className="event-info">
-                <h3>SmartEduOps Is Already Running</h3>
-                <p>
-                  Actively used by a real school in Kenya. Multi-branch, RBAC,
-                  and SMS-enabled.
-                </p>
-              </div>
-              <div className="event-action">
-                <a
-                  href="https://smarteduops.com"
-                  target="_blank"
-                  className="btn-event"
-                >
-                  Visit Live Platform
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <button
+        type="button"
+        className="hero-slider-arrow hero-slider-prev"
+        aria-label="Previous slide"
+        onClick={() => setCurrent((c) => (c - 1 + SLIDES.length) % SLIDES.length)}
+      >
+        <i className="bi bi-chevron-left" aria-hidden />
+      </button>
+      <button
+        type="button"
+        className="hero-slider-arrow hero-slider-next"
+        aria-label="Next slide"
+        onClick={() => setCurrent((c) => (c + 1) % SLIDES.length)}
+      >
+        <i className="bi bi-chevron-right" aria-hidden />
+      </button>
     </section>
   );
 }

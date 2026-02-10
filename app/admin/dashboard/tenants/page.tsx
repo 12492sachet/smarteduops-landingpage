@@ -54,7 +54,8 @@ export default function TenantsPage() {
 
   useEffect(() => {
     const fetchTenants = async () => {
-      const response = await tenantsApi.list()
+      // Request up to 500 for list/spreadsheet stress test (backend may support limit param)
+      const response = await tenantsApi.list({ limit: 500 })
       if (response.success && Array.isArray(response.data)) {
         setTenants(response.data)
       }
@@ -193,6 +194,7 @@ export default function TenantsPage() {
         loading={loading}
         createHref="/admin/dashboard/tenants/new"
         createLabel="Add Tenant"
+        pageSize={500}
       />
 
       <FormModal
