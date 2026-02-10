@@ -27,6 +27,10 @@ const saira = Saira({
 export const metadata: Metadata = {
   title: "SmartEduOps - The Operating System for African Schools",
   description: "SmartEduOps unifies attendance, finance, academics, analytics, and parent engagement into one intelligent platform designed for African schools.",
+  icons: {
+    icon: "/assets/img/smarteduops-Photoroom.png",
+    apple: "/assets/img/smarteduops-Photoroom.png",
+  },
 };
 
 export default function RootLayout({
