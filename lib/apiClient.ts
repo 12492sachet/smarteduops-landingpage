@@ -6,7 +6,7 @@ import { clearAuthData } from "./api";
 // Axios instance
 // =======================
 const apiClient = axios.create({
-  baseURL: "http://jalsoft.jalikoa.com/delightapi/ssadmin/",
+  baseURL: "http://192.168.1.124/delightapi/",
   headers: {
     "Content-Type": "application/json",
   },
@@ -73,10 +73,7 @@ apiClient.interceptors.request.use(
     // ✅ SAFE Content-Type handling (Axios v1 + TS strict)
     const contentType = config.headers?.["Content-Type"];
 
-    if (
-      typeof contentType !== "string" ||
-      !contentType.includes("multipart")
-    ) {
+    if (typeof contentType !== "string" || !contentType.includes("multipart")) {
       config.headers["Content-Type"] = "application/json";
     }
 
@@ -103,7 +100,10 @@ apiClient.interceptors.response.use(
       }
 
       const refreshToken = localStorage.getItem("refresh_token");
-      const portalRole = typeof window !== "undefined" ? localStorage.getItem("portal_role") : null;
+      const portalRole =
+        typeof window !== "undefined"
+          ? localStorage.getItem("portal_role")
+          : null;
       if (!refreshToken) {
         clearAuthData();
         redirectToLogin(portalRole || undefined);
@@ -146,7 +146,10 @@ apiClient.interceptors.response.use(
         processQueue(refreshError);
         isRefreshing = false;
         clearAuthData();
-        const portalRole = typeof window !== "undefined" ? localStorage.getItem("portal_role") : null;
+        const portalRole =
+          typeof window !== "undefined"
+            ? localStorage.getItem("portal_role")
+            : null;
         redirectToLogin(portalRole || undefined);
         return Promise.reject(refreshError);
       }
@@ -161,7 +164,8 @@ apiClient.interceptors.response.use(
 // =======================
 function redirectToLogin(portalRole?: string | null) {
   if (portalRole) {
-    window.location.href = "/portal/login?role=" + encodeURIComponent(portalRole);
+    window.location.href =
+      "/portal/login?role=" + encodeURIComponent(portalRole);
   } else {
     window.location.href = "/admin/login";
   }

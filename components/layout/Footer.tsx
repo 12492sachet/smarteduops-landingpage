@@ -3,89 +3,80 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer id="footer" className="footer position-relative light-background">
-      <div className="container footer-top">
-        <div className="row gy-4">
-          {/* About SmartEduOps */}
-          <div className="col-lg-4 col-md-6 footer-about">
-            <Link href="/" className="logo d-flex align-items-center">
-              <img src="/assets/img/smarteduops-logo.png" alt="SmartEduOps - School Management Systems" className="logo-img" />
-            </Link>
-            <p className="mt-3">
-              The Operating System for African Schools — powering modern, accountable, and data-driven education across the continent.
+    <footer id="colophon" className="site-footer-custom dark-background">
+      <div className="footer-custom-inner">
+        <div className="container py-5">
+          <div className="row g-4">
+            {/* Logo, description, social */}
+            <div className="col-lg-4 col-md-6">
+              <Link href="/" className="d-inline-block mb-3">
+                <img
+                  src="/assets/myschool/uploads/2021/09/myschool-logo-white.png"
+                  alt="SmartEduOps"
+                  className="attachment-full footer-logo-img"
+                />
+              </Link>
+              <p className="text-white-50 small mb-4">
+                SmartEduOps is the leading School Management and best choice for Schools and Colleges. It is one of the best developed system by <a href="https://techinn.co.ke" className="text-white" target="_blank" rel="noopener noreferrer">Techinn Solutions.</a> Very efficient and user friendly.
+              </p>
+              <div className="ct-icon1 style1 d-flex gap-3">
+                <a href="#" className="text-white-50 hover-white" aria-label="Facebook"><i className="bi bi-facebook"></i></a>
+                <a href="#" className="text-white-50 hover-white" aria-label="Twitter"><i className="bi bi-twitter-x"></i></a>
+                <a href="#" className="text-white-50 hover-white" aria-label="Instagram"><i className="bi bi-instagram"></i></a>
+                <a href="#" className="text-white-50 hover-white" aria-label="TikTok"><i className="bi bi-tiktok"></i></a>
+              </div>
+            </div>
+
+            {/* Official info */}
+            <div className="col-lg-4 col-md-6">
+              <h3 className="item--title h5 text-white mb-3">Official info:</h3>
+              <div className="elementor-divider mb-3" style={{ borderTop: '1px solid rgba(255,255,255,0.2)', width: 60 }} />
+              <div className="ct-contact-info">
+                <div className="item--contact-info d-flex align-items-start gap-3 mb-3 text-white-50">
+                  <i className="bi bi-telephone-fill text-white mt-1"></i>
+                  <span>0799 492 899</span>
+                </div>
+                <div className="item--contact-info d-flex align-items-start gap-3 mb-3 text-white-50">
+                  <i className="bi bi-envelope text-white mt-1"></i>
+                  <span>contact@smarteduops.com<br />support@smarteduops.com</span>
+                </div>
+                <div className="item--contact-info d-flex align-items-start gap-3 text-white-50">
+                  <i className="bi bi-geo-alt-fill text-white mt-1"></i>
+                  <span>Shukrani Mall, Room 4A, Mfangano Street, Nairobi.</span>
+                </div>
+              </div>
+              <p className="text-white-50 small mt-3 mb-0">Support Hours: Mon – Sat: 8 am – 5 pm,<br />Sunday: CLOSED</p>
+            </div>
+
+            {/* Newsletter */}
+            <div className="col-lg-4 col-md-6">
+              <h3 className="item--title h5 text-white mb-3">Newsletter</h3>
+              <div className="elementor-divider mb-3" style={{ borderTop: '1px solid rgba(255,255,255,0.2)', width: 60 }} />
+              <form className="mc4wp-form-basic">
+                <div className="ct-field-group">
+                  <input
+                    type="email"
+                    name="EMAIL"
+                    placeholder="Your mail address"
+                    className="form-control bg-dark border-secondary text-white mb-2"
+                    required
+                  />
+                  <button type="submit" className="btn btn-brand w-100">
+                    Subscribe
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div className="elementor-divider my-4" style={{ borderTop: '1px solid rgba(255,255,255,0.15)' }} />
+          <div className="text-center text-white-50 small">
+            <p className="mb-0">
+              Copyright © {new Date().getFullYear()} – SmartEduOps – All rights reserved.
+              {' '}
+              <a href="https://demo.lads.sc.ke/admin" target="_blank" rel="noopener noreferrer" className="text-white-50 hover-white text-decoration-none">Admin Demo</a>
             </p>
-            <div className="footer-contact pt-3">
-              <p><strong>Phone:</strong> <span>+254 799 311 413</span></p>
-              <p><strong>Email:</strong> <span>info@jalsoft.com</span></p>
-              <p><strong>Live Platform:</strong> <a href="https://lads.sc.ke" target="_blank" rel="noopener noreferrer">lads.sc.ke</a></p>
-            </div>
-            <div className="social-links d-flex mt-4">
-              {/* Add your actual social links when ready */}
-              <a href="#" aria-label="Twitter"><i className="bi bi-twitter-x"></i></a>
-              <a href="#" aria-label="Facebook"><i className="bi bi-facebook"></i></a>
-              <a href="#" aria-label="LinkedIn"><i className="bi bi-linkedin"></i></a>
-              <a href="#" aria-label="GitHub"><i className="bi bi-github"></i></a>
-            </div>
           </div>
-
-          {/* Quick Links */}
-          <div className="col-lg-2 col-md-3 footer-links">
-            <h4>Product</h4>
-            <ul>
-              <li><Link href="/">Home</Link></li>
-              <li><Link href="/about">About Us</Link></li>
-              <li><Link href="/#modules">Core Modules</Link></li>
-              <li><Link href="/#demo">Live Demo</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
-            </ul>
-          </div>
-
-          {/* Solutions */}
-          <div className="col-lg-2 col-md-3 footer-links">
-            <h4>Solutions</h4>
-            <ul>
-              <li><Link href="/#attendance">Attendance Intelligence</Link></li>
-              <li><Link href="/#finance">IPSAS-Aligned Finance</Link></li>
-              <li><Link href="/#transport">Transport & Accommodation</Link></li>
-              <li><Link href="/#simulation">CBE Simulations</Link></li>
-              <li><Link href="/#analytics">Predictive Analytics</Link></li>
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div className="col-lg-2 col-md-3 footer-links">
-            <h4>Company</h4>
-            <ul>
-              <li><Link href="/about#team">Our Team</Link></li>
-              <li><Link href="/contact">Support</Link></li>
-              <li><Link href="/privacy">Privacy Policy</Link></li>
-              <li><Link href="/terms-of-service">Terms of Service</Link></li>
-              <li><a href="https://jalsoft.com" target="_blank" rel="noopener noreferrer">Jalsoft Technologies</a></li>
-            </ul>
-          </div>
-
-          {/* Legal / Compliance */}
-          <div className="col-lg-2 col-md-3 footer-links">
-            <h4>Trust & Compliance</h4>
-            <ul>
-              <li><span>Zero-Trust Security</span></li>
-              <li><span>GDPR & Kenya DPA Compliant</span></li>
-              <li><span>Role-Based Access (RBAC)</span></li>
-              <li><span>Audit-Ready Logs</span></li>
-              <li><span>Multi-Branch Ready</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div className="container copyright text-center mt-4">
-        <p>
-          © {new Date().getFullYear()} <strong>Jalsoft Technologies</strong>. All Rights Reserved.
-        </p>
-        <div className="credits">
-          Built in Kenya for African Schools
-          <br />
-          <small>SmartEduOps is not just software. It is the accountability infrastructure for Africa’s education system.</small>
         </div>
       </div>
     </footer>
